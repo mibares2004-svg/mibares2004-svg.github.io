@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Michelle Barés — Currículum</title>
+
+<!-- Google Fonts (si tienes internet) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #f6fbfb;
+    --card: #ffffff;
+    --accent: #2a9d8f; /* teal - profesional y calmante */
+    --accent-2: #e76f51; /* coral suave para acentos cálidos */
+    --text: #102a43;
+    --muted: #6b7a86;
+    --glass: rgba(255,255,255,0.7);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#f6fbfb 0%, #eef9f8 100%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+  }
+
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: 340px 1fr;
+    gap:28px;
+    align-items:start;
+  }
+
+  /* Mobile stack */
+  @media (max-width:880px){
+    .wrap{grid-template-columns:1fr; padding:0 12px}
+  }
+
+  /* Left column card */
+  .side{
+    background:linear-gradient(180deg,var(--card),#fbffff);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow: 0 8px 28px rgba(16,42,67,0.06);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .portrait{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:700;
+    font-family:"Playfair Display", serif;
+    font-size:36px;
+    margin-bottom:14px;
+    box-shadow:0 6px 18px rgba(42,157,143,0.14), inset 0 -6px 18px rgba(231,111,81,0.08);
+  }
+
+  h1{
+    margin:0 0 4px 0;
+    font-family:"Playfair Display", serif;
+    font-size:22px;
+    letter-spacing:0.2px;
+  }
+  .role{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:12px;
+  }
+
+  .contact{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    font-size:14px;
+    margin-top:8px;
+  }
+  .contact .item{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    color:var(--text);
+  }
+  .chip{
+    background:var(--glass);
+    padding:6px 10px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:13px;
+    color:var(--accent);
+  }
+
+  .skill-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+  }
+  .skill{
+    background:#f1fcfb;
+    border:1px solid rgba(42,157,143,0.08);
+    padding:8px 10px;
+    border-radius:10px;
+    font-size:13px;
+    color:var(--accent);
+    font-weight:600;
+  }
+
+  /* Right column */
+  .main{
+    background:transparent;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 6px 20px rgba(16,42,67,0.04);
+  }
+
+  .summary{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+  }
+  .summary p{margin:0; color:var(--muted); line-height:1.5}
+
+  .section-title{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .dot{
+    width:12px;height:12px;border-radius:3px;background:var(--accent);
+    box-shadow:0 4px 14px rgba(42,157,143,0.18);
+  }
+  h2{margin:0; font-size:18px; font-weight:700}
+
+  /* Experience list */
+  .exp{
+    border-left:3px solid rgba(16,42,67,0.04);
+    padding-left:14px;
+    display:grid;
+    gap:12px;
+  }
+  .job{
+    padding:12px;
+    border-radius:10px;
+    background:linear-gradient(180deg, rgba(42,157,143,0.03), transparent);
+  }
+  .job h3{margin:0;font-size:15px}
+  .job .meta{color:var(--muted); font-size:13px}
+
+  /* Education / small columns */
+  .two-col{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:14px;
+  }
+  @media (max-width:680px){
+    .two-col{grid-template-columns:1fr}
+  }
+
+  /* PDF viewer */
+  .pdf-view{
+    margin-top:12px;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid rgba(16,42,67,0.06);
+  }
+  .pdf-actions{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px;
+    border-radius:10px;
+    border:0;
+    cursor:pointer;
+    font-weight:600;
+    background:var(--accent);
+    color:white;
+    text-decoration:none;
+  }
+  .btn.secondary{
+    background:transparent;
+    color:var(--accent);
+    border:1px solid rgba(42,157,143,0.12);
+    font-weight:700;
+  }
+
+  footer{
+    margin-top:22px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  /* subtle accent ribbon */
+  .ribbon{
+    position:absolute;
+    right:-36px;
+    top:24px;
+    transform:rotate(25deg);
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    padding:6px 64px;
+    color:white;
+    font-weight:700;
+    font-size:13px;
+    box-shadow:0 8px 24px rgba(42,157,143,0.12);
+  }
+
+  /* print friendly */
+  @media print{
+    body{background:white}
+    .ribbon,.pdf-actions{display:none}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- LEFT / SIDEBAR -->
+    <aside class="side" aria-label="Información personal">
+      <div class="portrait" aria-hidden="true">MB</div>
+      <h1>Michelle Barés</h1>
+      <div class="role">Psicóloga Clínica</div>
+
+      <div class="contact" role="list">
+        <!-- Phone and address as you requested (shown as ***) -->
+        <div class="item"><span class="chip">Tel</span><span>***</span></div>
+        <div class="item"><span class="chip">Dirección</span><span>***</span></div>
+        <div class="item"><span class="chip">Email</span><a href="mailto:mibares2004@gmail.com" style="text-decoration:none;color:var(--accent-2);font-weight:700;margin-left:8px;">mibares2004@gmail.com</a></div>
+      </div>
+
+      <hr style="margin:16px 0;border:0;border-top:1px solid rgba(16,42,67,0.04)">
+
+      <div>
+        <div style="font-weight:700;color:var(--muted);font-size:13px;margin-bottom:8px">Especialidades</div>
+        <div class="skill-list" aria-hidden="false">
+          <div class="skill">Terapia Individual</div>
+          <div class="skill">Entrevista Clínica</div>
+          <div class="skill">Evaluación Psicológica</div>
+          <div class="skill">Intervención en Crisis</div>
+          <div class="skill">Acompañamiento Emocional</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div style="font-weight:700;color:var(--muted);font-size:13px;margin-bottom:8px">Idiomas</div>
+        <div style="font-size:14px;color:var(--text)">Español (Nativo) • Inglés (Intermedio)</div>
+      </div>
+
+      <div class="ribbon" aria-hidden="true">Atención centrada en la persona</div>
+    </aside>
+
+    <!-- RIGHT / MAIN -->
+    <main class="main">
+      <!-- SUMMARY -->
+      <section class="card" aria-labelledby="perfil-title">
+        <div class="section-title">
+          <div class="dot" aria-hidden="true"></div>
+          <h2 id="perfil-title">Perfil profesional</h2>
+        </div>
+        <div class="summary">
+          <p>
+            Psicóloga clínica con formación en evaluación e intervención, orientada a la comprensión profunda del paciente y al acompañamiento en procesos de cambio.
+            (Aquí pega o pega el resumen de tu CV: objetivos, enfoque terapéutico, años de experiencia, población atendida, etc.)
+          </p>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="card" aria-labelledby="exp-title">
+        <div class="section-title">
+          <div class="dot" aria-hidden="true"></div>
+          <h2 id="exp-title">Experiencia laboral</h2>
+        </div>
+
+        <div class="exp">
+          <!-- Job 1 (pega la información real de tu CV aquí) -->
+          <div class="job">
+            <h3>Puesto / Organización — Ciudad</h3>
+            <div class="meta">Fecha inicio — Fecha fin</div>
+            <p style="margin-top:8px;color:var(--muted)">Descripción breve de funciones y logros. Sustituye este texto con la experiencia real de tu CV. Usa viñetas si quieres.</p>
+          </div>
+
+          <!-- Job 2 -->
+          <div class="job">
+            <h3>Puesto / Organización — Ciudad</h3>
+            <div class="meta">Fecha inicio — Fecha fin</div>
+            <p style="margin-top:8px;color:var(--muted)">Otra experiencia. Reemplaza con la información real.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION & TRAINING -->
+      <section class="card two-col" aria-labelledby="edu-title">
+        <div>
+          <div class="section-title">
+            <div class="dot" aria-hidden="true"></div>
+            <h2 id="edu-title">Formación</h2>
+          </div>
+          <div>
+            <!-- Education item -->
+            <div style="margin-bottom:12px">
+              <strong>Grado / Carrera — Universidad</strong>
+              <div class="meta" style="font-size:13px;color:var(--muted)">Fecha de inicio — Fecha de egreso</div>
+              <p style="margin:6px 0 0;color:var(--muted)">Breve descripción: tesis, logros académicos, promedio (opcional).</p>
+            </div>
+
+            <!-- Additional training -->
+            <div style="margin-bottom:4px">
+              <strong>Diplomado / Curso — Institución</strong>
+              <div class="meta" style="font-size:13px;color:var(--muted)">Fecha</div>
+              <p style="margin:6px 0 0;color:var(--muted)">Temas abordados / competencias adquiridas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: certifications / software -->
+        <div>
+          <div class="section-title">
+            <div class="dot" aria-hidden="true"></div>
+            <h2>Herramientas & Certificados</h2>
+          </div>
+          <ul style="margin:0;padding-left:18px;color:var(--muted)">
+            <li>Evaluaciones: MMPI / Otros (si aplica)</li>
+            <li>Herramientas: Excel, SPSS (o las que uses)</li>
+            <li>Certificados relevantes — Institución (Año)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ADDITIONAL SECTIONS: Courses, Publications, Volunteering -->
+      <section class="card" aria-labelledby="others-title">
+        <div class="section-title">
+          <div class="dot" aria-hidden="true"></div>
+          <h2 id="others-title">Cursos & Actividades</h2>
+        </div>
+        <div style="color:var(--muted);line-height:1.5">
+          <ul>
+            <li>Nombre del curso — Institución — Año</li>
+            <li>Nombre del curso — Institución — Año</li>
+            <li>Proyectos o voluntariado: breve descripción.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PDF and actions -->
+      <section class="card" aria-labelledby="cvpdf-title">
+        <div class="section-title">
+          <div class="dot" aria-hidden="true"></div>
+          <h2 id="cvpdf-title">CV original (PDF)</h2>
+        </div>
+
+        <div>
+          <div style="color:var(--muted)">Tu archivo PDF está incrustado abajo. Si deseas que pegue el texto del PDF en la página, puedo intentar extraerlo con OCR (dime si quieres que lo haga).</div>
+
+          <div class="pdf-actions" role="group" aria-label="Acciones PDF">
+            <!-- descarga / abrir / imprimir -->
+            <a class="btn" href="Michelle Barés CV.pdf" download="Michelle_Bares_CV.pdf">Descargar CV (PDF)</a>
+            <a class="btn secondary" href="Michelle Barés CV.pdf" target="_blank" rel="noopener">Abrir en nueva pestaña</a>
+          </div>
+
+          <div class="pdf-view" style="margin-top:12px;">
+            <!-- Incrusta el PDF; requiere que el archivo esté en la misma carpeta -->
+            <object data="Michelle Barés CV.pdf" type="application/pdf" width="100%" height="520">
+              <p style="padding:18px;color:var(--muted);">Tu navegador no puede mostrar PDFs. Haz <a href="Michelle Barés CV.pdf" target="_blank" rel="noopener">clic aquí para descargar el CV</a>.</p>
+            </object>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        He creado una plantilla visual moderna y accesible que resalta tus competencias como psicóloga clínica. Para finalizar puedo:
+        <ul style="display:inline-block;text-align:left;margin:10px auto 0;padding-left:18px;color:var(--muted)">
+          <li>Extraer y pegar el texto del PDF (OCR) y rellenar automáticamente las secciones.</li>
+          <li>Agregar foto profesional tuya (si la subes) y ajustar tipografías/colores según preferencia.</li>
+          <li>Exportar como página estática lista para subir a un hosting.</li>
+        </ul>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
